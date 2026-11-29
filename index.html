@@ -149,6 +149,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ig-perfil img{width:64px;height:64px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#F0B43C,#D99A1F,#1C1C1C);flex:none}
 .ig-perfil b{display:block;font-size:18px}.ig-perfil small{display:block;color:#666;font-size:14px}
 .ig-seguir{background:var(--negro);color:#fff}.ig-seguir:hover{background:#000}
+.ig-vivo{margin-top:28px}.ig-vivo:empty{display:none}
 .ig-grilla{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:28px}
 .ig-post{position:relative;display:block;overflow:hidden;border-radius:2px;background:#ddd}
 .ig-post img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .3s ease,filter .3s ease}
@@ -386,7 +387,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         </a>
         <a href="https://www.instagram.com/doblacort/" target="_blank" rel="noopener" class="boton ig-seguir">Seguir en Instagram</a>
       </div>
-      <div class="ig-grilla">
+      <div class="ig-vivo"><behold-widget feed-id="EKI3EyaGiNsmiJ7Q854P"></behold-widget></div>
+      <div class="ig-grilla" id="ig-respaldo">
         <a href="https://www.instagram.com/doblacort/" target="_blank" rel="noopener" class="ig-post" aria-label="Ver en Instagram: Así trabajamos: de la idea a la pieza"><img src="img/ig/ig-1.jpg" alt="Así trabajamos: de la idea a la pieza" loading="lazy" width="640" height="800"><svg class="ig-car" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12" fill="none"/></svg></a>
         <a href="https://www.instagram.com/doblacort/" target="_blank" rel="noopener" class="ig-post" aria-label="Ver en Instagram: Paso 1: usted nos cuenta medidas, calibre y cantidad"><img src="img/ig/ig-2.jpg" alt="Paso 1: usted nos cuenta medidas, calibre y cantidad" loading="lazy" width="640" height="800"><svg class="ig-car" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12" fill="none"/></svg></a>
         <a href="https://www.instagram.com/doblacort/" target="_blank" rel="noopener" class="ig-post" aria-label="Ver en Instagram: Paso 4: doblamos al ángulo justo"><img src="img/ig/ig-3.jpg" alt="Paso 4: doblamos al ángulo justo" loading="lazy" width="640" height="800"><svg class="ig-car" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12" fill="none"/></svg></a>
@@ -526,5 +528,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 })();
 </script>
 
+<script>
+(function(){
+  if(window.__bhldScript)return;window.__bhldScript=true;
+  var s=document.createElement("script");s.type="module";s.src="https://w.behold.so/widget.js";
+  setTimeout(function(){document.head.append(s);},0);
+  var w=document.querySelector("behold-widget"),r=document.getElementById("ig-respaldo");
+  if(!w||!r||!("ResizeObserver" in window))return;
+  new ResizeObserver(function(){ if(w.getBoundingClientRect().height>120){r.hidden=true;} }).observe(w);
+})();
+</script>
 </body>
 </html>
